@@ -1,4 +1,4 @@
-import { firebaseConfig, ADMIN_CODE_SHA256 } from "./config.js?v=4";
+import { firebaseConfig, ADMIN_CODE_SHA256 } from "./config.js?v=5";
 
 // Firebase is loaded on demand so the page (and its error message) still shows if it cannot be reached.
 let doc, onSnapshot, runTransaction, updateDoc, deleteDoc;
@@ -82,6 +82,13 @@ let doc, onSnapshot, runTransaction, updateDoc, deleteDoc;
   
   // ---------- Rendering ----------
   function renderBoard(){
+    const tags = $("tags"); tags.textContent = "";
+    for (const [slug, name] of PEOPLE) {
+      const li = document.createElement("li"); li.textContent = name;
+      if (state.parts[slug]?.claimedBy) li.className = "done";
+      tags.append(li);
+    }
+    $("pairs-table").hidden = !state.showPairs;
     const box = $("board"); box.textContent = "";
     const cell = (text, cls) => { const td = document.createElement("td"); td.textContent = text; if (cls) td.className = cls; return td; };
     for (const [slug, name] of PEOPLE) {
@@ -92,7 +99,7 @@ let doc, onSnapshot, runTransaction, updateDoc, deleteDoc;
       tr.append(
         cell(name),
         cell(drawn ? "✓ Oui" : "Pas encore", drawn ? "yes" : "no"),
-        !state.plan ? cell("Pas de tirage", "no") : state.showPairs ? cell(NAME[to] || "?", "to") : cell("••••••", "masked"),
+        !state.plan ? cell("Pas de tirage", "no") : cell(NAME[to] || "?", "to"),
         cell(hint || "—", hint ? "" : "no")
       );
       box.append(tr);
@@ -252,7 +259,7 @@ let doc, onSnapshot, runTransaction, updateDoc, deleteDoc;
     state.showPairs = !state.showPairs; renderEye(); renderBoard();
   });
   function renderEye(){
-    const b = $("toggle-pairs"), label = state.showPairs ? "Masquer les paires" : "Afficher les paires";
+    const b = $("toggle-pairs"), label = state.showPairs ? "Masquer le tableau" : "Afficher le tableau";
     b.setAttribute("aria-pressed", String(state.showPairs)); b.setAttribute("aria-label", label); b.title = label;
     b.innerHTML = state.showPairs
       ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'

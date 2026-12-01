@@ -105,6 +105,10 @@ section{display:flex;flex-direction:column;gap:14px}
 .status.err{color:var(--berry)}
 
 /* Who has drawn: read-only */
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.tags li{padding:6px 12px;border-radius:999px;font-size:15px;font-weight:600;border:1.5px dashed var(--line);color:var(--muted)}
+.tags li.done{border-style:solid;border-color:var(--fir);background:var(--fir-soft);color:var(--fir)}
+.tags li.done::before{content:"✓ "}
 .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .pairs{width:100%;border-collapse:collapse;font-size:15px;color:var(--ink);min-width:520px}
 .pairs th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line)}
@@ -268,11 +272,13 @@ footer{font-size:13px;color:var(--muted);text-align:center}
   <details class="admin" id="admin" hidden>
     <summary>Outils de l'organisatrice</summary>
     <div class="admin-body">
+      <h2 style="font-size:18px;color:var(--ink)">Qui a déjà tiré&nbsp;?</h2>
+      <ul class="tags" id="tags"></ul>
       <div class="view-head">
         <h2 style="font-size:18px;color:var(--ink)">Qui offre à qui&nbsp;?</h2>
-        <button class="btn ghost small eye" type="button" id="toggle-pairs" aria-pressed="false" aria-label="Afficher les paires" title="Afficher les paires"></button>
+        <button class="btn ghost small eye" type="button" id="toggle-pairs" aria-pressed="false" aria-label="Afficher le tableau" title="Afficher le tableau"></button>
       </div>
-      <div class="table-wrap">
+      <div class="table-wrap" id="pairs-table" hidden>
         <table class="pairs">
           <thead><tr><th scope="col">Prénom</th><th scope="col">A tiré</th><th scope="col">Offre un cadeau à</th><th scope="col">Son idée de cadeau</th></tr></thead>
           <tbody id="board"></tbody>
@@ -296,6 +302,6 @@ footer{font-size:13px;color:var(--muted);text-align:center}
  </div>
 </main>
 
-<script type="module" src="app.js?v=4"></script>
+<script type="module" src="app.js?v=5"></script>
 </body>
 </html>
