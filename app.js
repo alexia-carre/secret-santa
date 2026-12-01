@@ -1,4 +1,4 @@
-import { firebaseConfig, ADMIN_CODE_SHA256 } from "./config.js?v=5";
+import { firebaseConfig, ADMIN_CODE_SHA256 } from "./config.js?v=6";
 
 // Firebase is loaded on demand so the page (and its error message) still shows if it cannot be reached.
 let doc, onSnapshot, runTransaction, updateDoc, deleteDoc;

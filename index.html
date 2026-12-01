@@ -14,30 +14,18 @@ body{margin:0}
 img{max-width:100%}
 [hidden]{display:none!important}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-/* Layout: a red festive band with a light garland and falling snow, then one narrow column; the result is a gift tag ("De : / À :"). */
+/* Layout: a pastel-pink village street under falling snow (houses, a lit tree, string lights), then one narrow cream column; the result is a gift tag. Deliberately light-only, like an illustrated Christmas card. */
 :root{
-  --bg:#F3F6F4; --surface:#FFFFFF; --ink:#1E2622; --muted:#3F4B46; --line:#D6DEDA;
-  --band:#9C1C2E; --band-ink:#FFF6EC; --band-muted:#F3C9C2;
-  --fir:#1D5C44; --fir-soft:#DDEDE5; --berry:#B3263E; --berry-soft:#F8E1E5;
-  --gold:#C99A2E; --gold-soft:#F6ECD2;
-  --tag:#FFFBF2; --tag-edge:#E5D4B0; --snow:rgba(255,255,255,.9);
+  --bg:#FBF4EF; --surface:#FFFFFF; --ink:#3B2A2D; --muted:#6B5558; --line:#EEDAD6;
+  --band:#F4CDC8; --band-ink:#7A1F2B; --band-muted:#9E4652;
+  --fir:#2F6B54; --fir-soft:#DDECE3; --berry:#A3283A; --berry-soft:#FBE3E3;
+  --gold:#D9A441; --gold-soft:#FBEED6; --mint:#BFDCCB;
+  --tag:#FFFBF6; --tag-edge:#EBD3C6; --snow:#FFFFFF;
   --script:"Fredoka", "Arial Rounded MT Bold", "Segoe UI", system-ui, sans-serif;
-  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --display:"Fredoka", "Arial Rounded MT Bold", "Segoe UI", system-ui, sans-serif;
   --body:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --hand:"Caveat", "Segoe Print", "Bradley Hand", cursive;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0D1714; --surface:#14211C; --ink:#E6EEEA; --muted:#97A8A0; --line:#26372F;
-  --band:#5E0F1C; --band-ink:#FFF1E4; --band-muted:#E7AFB4;
-  --fir:#78C7A3; --fir-soft:#18302A; --berry:#F07A8D; --berry-soft:#3A1D24;
-  --gold:#E6C066; --gold-soft:#332A15;
-  --tag:#1C2A24; --tag-edge:#3C4D43; --snow:rgba(255,255,255,.75); color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0D1714; --surface:#14211C; --ink:#E6EEEA; --muted:#97A8A0; --line:#26372F;
-  --band:#5E0F1C; --band-ink:#FFF1E4; --band-muted:#E7AFB4;
-  --fir:#78C7A3; --fir-soft:#18302A; --berry:#F07A8D; --berry-soft:#3A1D24;
-  --gold:#E6C066; --gold-soft:#332A15;
-  --tag:#1C2A24; --tag-edge:#3C4D43; --snow:rgba(255,255,255,.75); color-scheme:dark}
 
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:20px;line-height:1.5;overflow-x:hidden}
@@ -47,28 +35,28 @@ body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:20p
 /* Festive band */
 .hero{position:relative;background:var(--band);color:var(--band-ink);overflow:hidden;
   margin-top:calc(-1 * env(safe-area-inset-top, 0px));padding-top:env(safe-area-inset-top, 0px)}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:28px;background:var(--bg);
-  -webkit-mask:radial-gradient(18px 16px at 18px 0,transparent 98%,#000) 0 0/36px 100% repeat-x;
-          mask:radial-gradient(18px 16px at 18px 0,transparent 98%,#000) 0 0/36px 100% repeat-x}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:34px;background:var(--bg);
+  -webkit-mask:radial-gradient(ellipse 64px 22px at 50% 100%,#000 97%,transparent 100%) 0 100%/120px 100% repeat-x,linear-gradient(#000,#000) 0 100%/100% 10px no-repeat;
+          mask:radial-gradient(ellipse 64px 22px at 50% 100%,#000 97%,transparent 100%) 0 100%/120px 100% repeat-x,linear-gradient(#000,#000) 0 100%/100% 10px no-repeat}
 #snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .garland{position:relative;height:46px}
 .garland svg{position:absolute;inset:0;width:100%;height:100%}
 .bulbs{position:absolute;inset:0;display:flex;justify-content:space-around;align-items:flex-start;padding:0 2%}
-.bulb{width:12px;height:18px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;position:relative;margin-top:var(--y)}
-.bulb::before{content:"";position:absolute;top:-5px;left:3px;width:6px;height:6px;border-radius:2px;background:#3c3c3c}
-.bulb.r{background:#FF5A5F;--glow:#FF5A5F}.bulb.g{background:#4BD18B;--glow:#4BD18B}
-.bulb.y{background:#FFD24A;--glow:#FFD24A}.bulb.b{background:#5CB8FF;--glow:#5CB8FF}
+.bulb{width:10px;height:14px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;position:relative;margin-top:var(--y)}
+.bulb::before{content:"";position:absolute;top:-5px;left:3px;width:6px;height:6px;border-radius:2px;background:#8A6B5A;width:4px;height:4px;left:3px;top:-3px}
+.bulb.r{background:#FFE7A3;--glow:#FFD873}.bulb.g{background:#FFF4D1;--glow:#FFE7A3}
+.bulb.y{background:#FFCF6B;--glow:#FFC24D}.bulb.b{background:#FFE0B8;--glow:#FFCF8F}
 .bulb{box-shadow:0 0 10px 2px var(--glow)}
 @media (prefers-reduced-motion:no-preference){
   .bulb{animation:twinkle 2.4s ease-in-out infinite;animation-delay:var(--d)}
   @keyframes twinkle{0%,100%{opacity:1;box-shadow:0 0 12px 3px var(--glow)}50%{opacity:.45;box-shadow:0 0 2px 0 var(--glow)}}
 }
-.hero-content{position:relative;padding-block:18px 64px;display:flex;flex-direction:column;gap:12px}
+.hero-content{position:relative;padding-block:14px 30px;display:flex;flex-direction:column;gap:12px}
 .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--band-muted);font-weight:600}
 h1{font-family:var(--script);font-weight:700;font-size:clamp(42px,11vw,68px);line-height:1;letter-spacing:-.01em;margin:0;text-wrap:balance;
-  text-shadow:0 2px 0 rgba(0,0,0,.18)}
-.lede{margin:0;max-width:50ch;color:var(--band-ink);opacity:.92}
-.scene{display:block;width:100%;max-width:420px;height:auto;margin:12px auto 0;overflow:visible}
+  color:var(--band-ink);text-shadow:0 2px 0 rgba(255,255,255,.6)}
+.lede{margin:0;max-width:50ch;color:var(--band-ink);font-weight:500}
+.scene{display:block;width:100%;max-width:520px;height:auto;margin:8px auto -6px;overflow:visible}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;
   background:rgba(255,255,255,.14);color:var(--band-ink);border:1px solid rgba(255,255,255,.25);font-variant-numeric:tabular-nums}
@@ -82,7 +70,7 @@ section{display:flex;flex-direction:column;gap:14px}
 
 /* Name entry */
 .entry{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;
-  box-shadow:0 14px 34px -26px rgba(60,10,20,.45)}
+  box-shadow:0 14px 34px -26px rgba(163,40,58,.35)}
 .entry label{font-family:var(--display);font-weight:800;font-size:28px;text-align:center}
 .entry-row{display:flex;flex-direction:column;gap:14px}
 .entry input{width:100%;min-width:0;font:inherit;font-weight:600;font-size:32px;line-height:1.2;text-align:center;
@@ -96,7 +84,7 @@ section{display:flex;flex-direction:column;gap:14px}
 .btn{appearance:none;font:inherit;font-weight:600;cursor:pointer;border-radius:12px;padding:12px 20px;border:2px solid transparent}
 .btn.primary{background:var(--berry);color:#FFF6F2}
 .btn.primary:hover{filter:brightness(1.08)}
-.btn.green{background:var(--fir);color:var(--surface)}
+.btn.green{background:var(--fir);color:#FFFFFF}
 .btn.ghost{background:transparent;color:var(--muted);border-color:var(--line)}
 .btn.danger{background:var(--berry);color:#FFF6F2}
 .btn:disabled{opacity:.55;cursor:progress}
@@ -180,19 +168,43 @@ footer{font-size:13px;color:var(--muted);text-align:center}
 <header class="hero">
   <canvas id="snow" aria-hidden="true"></canvas>
   <div class="garland" aria-hidden="true">
-    <svg viewBox="0 0 100 46" preserveAspectRatio="none"><path d="M0 4 Q12.5 22 25 6 T50 6 T75 6 T100 4" fill="none" stroke="#2b2b2b" stroke-width=".5" vector-effect="non-scaling-stroke" style="stroke-width:1.5px"/></svg>
+    <svg viewBox="0 0 100 46" preserveAspectRatio="none"><path d="M0 4 Q12.5 22 25 6 T50 6 T75 6 T100 4" fill="none" stroke="#8A6B5A" stroke-width=".5" vector-effect="non-scaling-stroke" style="stroke-width:1.5px"/></svg>
     <div class="bulbs" id="bulbs"></div>
   </div>
   <div class="gutter">
     <div class="inner hero-content">
       <h1>Secret Santa de la famille</h1>
       <p class="lede">Écris ton prénom pour découvrir à qui tu offres un cadeau.</p>
-      <svg class="scene" viewBox="0 0 320 120" aria-hidden="true">
-        <g fill="#1D5C44"><path d="M60 8 L92 60 H76 L102 100 H18 L44 60 H28 Z"/><path d="M160 0 L198 58 H180 L210 104 H110 L140 58 H122 Z"/><path d="M262 14 L290 60 H276 L298 98 H226 L248 60 H234 Z"/></g>
-        <g fill="#5A3A22"><rect x="54" y="100" width="12" height="12"/><rect x="153" y="104" width="14" height="10"/><rect x="256" y="98" width="12" height="14"/></g>
-        <g fill="#E6C066"><path d="M60 0l2.4 5.6 6 .5-4.6 4 1.4 5.9L60 13l-5.2 3 1.4-5.9-4.6-4 6-.5z"/><path d="M160-6l2.4 5.6 6 .5-4.6 4 1.4 5.9L160 7l-5.2 3 1.4-5.9-4.6-4 6-.5z"/><path d="M262 6l2.4 5.6 6 .5-4.6 4 1.4 5.9L262 19l-5.2 3 1.4-5.9-4.6-4 6-.5z"/></g>
-        <g><circle cx="52" cy="72" r="4" fill="#FF5A5F"/><circle cx="74" cy="88" r="4" fill="#FFD24A"/><circle cx="148" cy="70" r="4.5" fill="#5CB8FF"/><circle cx="176" cy="88" r="4.5" fill="#FF5A5F"/><circle cx="160" cy="44" r="4" fill="#FFD24A"/><circle cx="252" cy="74" r="4" fill="#FFD24A"/><circle cx="272" cy="88" r="4" fill="#5CB8FF"/></g>
-        <g><rect x="102" y="92" width="26" height="22" rx="2" fill="#FFF6EC"/><rect x="113" y="92" width="4" height="22" fill="#B3263E"/><rect x="192" y="96" width="30" height="18" rx="2" fill="#E6C066"/><rect x="205" y="96" width="4" height="18" fill="#9C1C2E"/></g>
+      <svg class="scene" viewBox="0 0 360 180" aria-hidden="true">
+        <!-- pink house, burgundy roof -->
+        <rect x="22" y="70" width="96" height="96" fill="#FBE1DD"/>
+        <path d="M14 74 Q70 22 126 74 Z" fill="#A3283A"/>
+        <rect x="58" y="40" width="24" height="18" rx="9" fill="#FFF6EA"/><path d="M70 40v18M58 49h24" stroke="#A3283A" stroke-width="2"/>
+        <g fill="#FFF6EA" stroke="#C9878D" stroke-width="2"><rect x="34" y="84" width="16" height="22" rx="8"/><rect x="62" y="84" width="16" height="22" rx="8"/><rect x="90" y="84" width="16" height="22" rx="8"/></g>
+        <path d="M30 122h80v6H30z" fill="#2F6B54"/>
+        <path d="M28 128h84l-6 10H34z" fill="#BFDCCB"/><path d="M40 128l-3 10M54 128l-2 10M68 128v10M82 128l2 10M96 128l3 10" stroke="#FFFFFF" stroke-width="3"/>
+        <rect x="36" y="140" width="40" height="26" fill="#FFF6EA"/><rect x="84" y="138" width="20" height="28" rx="10" fill="#2F6B54"/>
+        <path d="M46 150h20" stroke="#A3283A" stroke-width="3" stroke-linecap="round"/>
+        <!-- cream house, green roof -->
+        <rect x="128" y="56" width="104" height="110" fill="#FFF3E7"/>
+        <path d="M120 60 L180 18 L240 60 Z" fill="#2F6B54"/><rect x="206" y="24" width="12" height="22" fill="#A3283A"/>
+        <rect x="168" y="34" width="24" height="18" rx="9" fill="#FFE9B0"/>
+        <g><rect x="140" y="72" width="20" height="22" fill="#FFE9B0"/><rect x="170" y="72" width="20" height="22" fill="#FFE9B0"/><rect x="200" y="72" width="20" height="22" fill="#FFE9B0"/>
+          <path d="M138 72h24l-3-6h-18zM168 72h24l-3-6h-18zM198 72h24l-3-6h-18z" fill="#A3283A"/></g>
+        <path d="M134 112h92l-7 12h-78z" fill="#A3283A"/><path d="M148 112l-2 12M164 112l-1 12M180 112v12M196 112l1 12M212 112l2 12" stroke="#FFFFFF" stroke-width="3"/>
+        <rect x="142" y="128" width="44" height="38" fill="#FFF6EA"/><rect x="196" y="128" width="24" height="38" rx="12" fill="#A3283A"/>
+        <circle cx="152" cy="152" r="4" fill="#2F6B54"/><circle cx="174" cy="152" r="4" fill="#2F6B54"/>
+        <!-- big tree -->
+        <path d="M298 18 L322 56 H312 L336 92 H322 L348 136 H248 L274 92 H260 L284 56 H274 Z" fill="#2F6B54"/>
+        <rect x="291" y="136" width="14" height="22" fill="#8A6B5A"/>
+        <path d="M298 6 l3 6.2 6.8.7-5.1 4.6 1.5 6.7L298 20.7l-6.2 3.5 1.5-6.7-5.1-4.6 6.8-.7z" fill="#D9A441"/>
+        <path d="M280 62 Q300 72 318 60 M268 100 Q298 114 330 98 M258 128 Q298 142 340 126" fill="none" stroke="#D9A441" stroke-width="2"/>
+        <g fill="#FFE9B0"><circle cx="286" cy="66" r="2.6"/><circle cx="304" cy="68" r="2.6"/><circle cx="276" cy="104" r="2.6"/><circle cx="298" cy="108" r="2.6"/><circle cx="320" cy="104" r="2.6"/><circle cx="266" cy="132" r="2.6"/><circle cx="290" cy="137" r="2.6"/><circle cx="316" cy="136" r="2.6"/><circle cx="336" cy="130" r="2.6"/></g>
+        <g fill="#A3283A"><circle cx="294" cy="82" r="3.4"/><circle cx="312" cy="120" r="3.4"/><circle cx="276" cy="118" r="3.4"/></g>
+        <!-- snow on the ground and roofs -->
+        <path d="M4 176 C10 160 40 156 90 160 S190 154 240 158 S330 152 356 176 Z" fill="#FFFFFF"/>
+        <path d="M22 70 Q70 60 118 70" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <path d="M128 58 L180 22 L232 58" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".9"/>
       </svg>
     </div>
   </div>
@@ -303,6 +315,6 @@ footer{font-size:13px;color:var(--muted);text-align:center}
  </div>
 </main>
 
-<script type="module" src="app.js?v=5"></script>
+<script type="module" src="app.js?v=6"></script>
 </body>
 </html>
