@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // L'ordre du tirage : créé une seule fois, jamais modifié (seule la remise à zéro le supprime).
+    match /tirage/plan {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['code', 'createdAt'])
+                    && request.resource.data.code is string && request.resource.data.code.size() < 2000;
+      allow update: if false;
+      allow delete: if true;
+    }
+    // Un document par participant : qui a tiré et son idée de cadeau.
+    match /participants/{id} {
+      allow read: if id in ['anne','christophe','emile','alexia','louis-g','edouard','nicole','jacques','beatrice','vincent','louis-l','paul'];
+      allow create, update: if id in ['anne','christophe','emile','alexia','louis-g','edouard','nicole','jacques','beatrice','vincent','louis-l','paul']
+                    && request.resource.data.keys().hasOnly(['claimedBy', 'drawnAt', 'hint', 'hintAt'])
+                    && (!('hint' in request.resource.data) || (request.resource.data.hint is string && request.resource.data.hint.size() <= 280));
+      allow delete: if true;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
