@@ -83,10 +83,19 @@ let doc, onSnapshot, runTransaction, updateDoc, deleteDoc;
   // ---------- Rendering ----------
   function renderBoard(){
     const box = $("board"); box.textContent = "";
+    const cell = (text, cls) => { const td = document.createElement("td"); td.textContent = text; if (cls) td.className = cls; return td; };
     for (const [slug, name] of PEOPLE) {
-      const li = document.createElement("li"); li.textContent = name;
-      if (state.parts[slug]?.claimedBy) li.className = "done";
-      box.append(li);
+      const tr = document.createElement("tr");
+      const drawn = !!state.parts[slug]?.claimedBy;
+      const to = state.plan?.[slug];
+      const hint = (state.parts[slug]?.hint || "").trim();
+      tr.append(
+        cell(name),
+        cell(drawn ? "✓ Oui" : "Pas encore", drawn ? "yes" : "no"),
+        !state.plan ? cell("Pas de tirage", "no") : state.showPairs ? cell(NAME[to] || "?", "to") : cell("••••••", "masked"),
+        cell(hint || "—", hint ? "" : "no")
+      );
+      box.append(tr);
     }
   }
 
@@ -239,6 +248,17 @@ let doc, onSnapshot, runTransaction, updateDoc, deleteDoc;
   $("reset").addEventListener("click", () => { $("reset").hidden = true; $("reset-confirm").hidden = false; });
   $("reset-no").addEventListener("click", () => { $("reset").hidden = false; $("reset-confirm").hidden = true; });
   $("reset-yes").addEventListener("click", resetAll);
+  $("toggle-pairs").addEventListener("click", () => {
+    state.showPairs = !state.showPairs; renderEye(); renderBoard();
+  });
+  function renderEye(){
+    const b = $("toggle-pairs"), label = state.showPairs ? "Masquer les paires" : "Afficher les paires";
+    b.setAttribute("aria-pressed", String(state.showPairs)); b.setAttribute("aria-label", label); b.title = label;
+    b.innerHTML = state.showPairs
+      ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'
+      : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7c2 0 3.7.7 5.1 1.6M22 12s-3.6 7-10 7c-2 0-3.7-.7-5.1-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></svg>';
+  }
+  renderEye();
   $("admin-login").addEventListener("submit", async ev => {
     ev.preventDefault();
     const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode($("admin-code").value.trim()));

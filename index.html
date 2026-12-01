@@ -105,10 +105,17 @@ section{display:flex;flex-direction:column;gap:14px}
 .status.err{color:var(--berry)}
 
 /* Who has drawn: read-only */
-.board{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
-.board li{padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600;border:1.5px dashed var(--line);color:var(--muted)}
-.board li.done{border-style:solid;border-color:var(--fir);background:var(--fir-soft);color:var(--fir)}
-.board li.done::before{content:"✓ "}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.pairs{width:100%;border-collapse:collapse;font-size:15px;color:var(--ink);min-width:520px}
+.pairs th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line)}
+.pairs td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.pairs tr:last-child td{border-bottom:0}
+.pairs td:first-child{font-weight:600;white-space:nowrap}
+.pairs .yes{color:var(--fir);font-weight:600}.pairs .no{color:var(--muted)}
+.pairs .to{color:var(--berry);font-weight:600;white-space:nowrap}
+.pairs .masked{color:var(--muted);letter-spacing:.2em}
+.btn.small{font-size:14px;padding:8px 12px}
+.btn.eye{display:inline-flex;align-items:center;justify-content:center;padding:8px;color:var(--ink)}
 
 /* Gift tag */
 .tag-stage{display:flex;justify-content:center}
@@ -261,8 +268,16 @@ footer{font-size:13px;color:var(--muted);text-align:center}
   <details class="admin" id="admin" hidden>
     <summary>Outils de l'organisatrice</summary>
     <div class="admin-body">
-      <h2 style="font-size:18px;color:var(--ink)">Qui a déjà tiré&nbsp;?</h2>
-      <ul class="board" id="board"></ul>
+      <div class="view-head">
+        <h2 style="font-size:18px;color:var(--ink)">Qui offre à qui&nbsp;?</h2>
+        <button class="btn ghost small eye" type="button" id="toggle-pairs" aria-pressed="false" aria-label="Afficher les paires" title="Afficher les paires"></button>
+      </div>
+      <div class="table-wrap">
+        <table class="pairs">
+          <thead><tr><th scope="col">Prénom</th><th scope="col">A tiré</th><th scope="col">Offre un cadeau à</th><th scope="col">Son idée de cadeau</th></tr></thead>
+          <tbody id="board"></tbody>
+        </table>
+      </div>
       <div class="row">
         <label for="release-select" style="font-weight:500">Libérer un prénom (pour le retirer depuis un autre compte)</label>
         <select id="release-select"></select>
