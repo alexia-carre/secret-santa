@@ -11,4 +11,4 @@ export const firebaseConfig = {
 };
 
 // Empreinte SHA-256 du code qui ouvre les outils de l'organisatrice (adresse se terminant par #organisatrice).
-export const ADMIN_CODE_SHA256 = "9bf36f4f35bc52d5e73d572ceab43b55e37dbe8c6400fb7724a3cb4f0f5164fa";
+export const ADMIN_CODE_SHA256 = "8acc8ce0c2d9775f38939c02cd233a8b743f3b84c9e7f10ec6a7ba059f8a82e8";

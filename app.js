@@ -261,7 +261,7 @@ let doc, onSnapshot, runTransaction, updateDoc, deleteDoc;
   renderEye();
   $("admin-login").addEventListener("submit", async ev => {
     ev.preventDefault();
-    const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode($("admin-code").value.trim()));
+    const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode($("admin-code").value.trim().toUpperCase()));
     const hex = [...new Uint8Array(bytes)].map(b => b.toString(16).padStart(2, "0")).join("");
     if (hex !== ADMIN_CODE_SHA256) { setStatus("admin-login-status", "Ce n'est pas le bon code.", true); return; }
     state.admin = true; try { sessionStorage.setItem("ss-admin", "1"); } catch {}
