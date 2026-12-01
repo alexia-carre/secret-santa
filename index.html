@@ -75,12 +75,8 @@ section{display:flex;flex-direction:column;gap:14px}
 .entry-row{display:flex;flex-direction:column;gap:14px}
 .entry input{width:100%;min-width:0;font:inherit;font-weight:600;font-size:32px;line-height:1.2;text-align:center;
   padding:16px 14px;border-radius:14px;border:3px solid var(--fir);background:var(--bg);color:var(--ink)}
-.entry .btn,.confirm .btn,#save-hint,#back{width:100%;font-size:24px;padding:18px 20px}
+.entry .btn,#save-hint,#back{width:100%;font-size:24px;padding:18px 20px}
 .entry input::placeholder{color:var(--muted);opacity:.7}
-.confirm{display:flex;flex-direction:column;gap:14px;padding:20px;text-align:center;border-radius:12px;background:var(--gold-soft);border:1px solid var(--gold)}
-.confirm p{margin:0}
-.confirm p{font-size:24px;font-weight:600}
-.confirm strong{font-family:var(--hand);font-size:44px;color:var(--berry);font-weight:600}
 .btn{appearance:none;font:inherit;font-weight:600;cursor:pointer;border-radius:12px;padding:12px 20px;border:2px solid transparent}
 .btn.primary{background:var(--berry);color:#FFF6F2}
 .btn.primary:hover{filter:brightness(1.08)}
@@ -223,11 +219,6 @@ footer{font-size:13px;color:var(--muted);text-align:center}
         <button class="btn primary" type="submit" id="go">Valider</button>
       </div>
       <p class="status" id="name-status" role="status"></p>
-      <div class="confirm" id="confirm" hidden>
-        <p>Tu es bien<br><strong id="confirm-name"></strong>&nbsp;?</p>
-        <button class="btn green" id="draw" type="button">Oui, c'est moi</button>
-        <button class="btn ghost" id="cancel" type="button">Non</button>
-      </div>
     </form>
 
     <p class="hint-text">Tu as déjà tiré&nbsp;? Écris de nouveau ton prénom pour revoir le résultat.</p>
@@ -315,6 +306,6 @@ footer{font-size:13px;color:var(--muted);text-align:center}
  </div>
 </main>
 
-<script type="module" src="app.js?v=6"></script>
+<script type="module" src="app.js?v=7"></script>
 </body>
 </html>

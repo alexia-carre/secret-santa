@@ -1,4 +1,4 @@
-import { firebaseConfig, ADMIN_CODE_SHA256 } from "./config.js?v=6";
+import { firebaseConfig, ADMIN_CODE_SHA256 } from "./config.js?v=7";
 
 // Firebase is loaded on demand so the page (and its error message) still shows if it cannot be reached.
 let doc, onSnapshot, runTransaction, updateDoc, deleteDoc;
@@ -57,12 +57,6 @@ let doc, onSnapshot, runTransaction, updateDoc, deleteDoc;
     const compact = n.replace(/ /g, "");
     for (const [slug, name] of PEOPLE) if (norm(name).replace(/ /g, "") === compact) return { slug };
     if (n === "louis" || compact === "louis") return { error: "Il y a deux Louis. Écris « Louis G » ou « Louis L »." };
-    // Small typos (« Jaques », « Nicolle »): suggest the closest name; the « Tu es bien … ? » step confirms it.
-    const dist = (a, b) => { const d = Array.from({length: a.length + 1}, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j;
-      for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
-      return d[a.length][b.length]; };
-    const close = PEOPLE.filter(([, name]) => !norm(name).startsWith("louis") && dist(norm(name).replace(/ /g, ""), compact) <= 2);
-    if (close.length === 1) return { slug: close[0][0] };
     return { error: "Ce prénom n'est pas dans la liste. Vérifie et réessaie." };
   }
 
@@ -110,7 +104,7 @@ let doc, onSnapshot, runTransaction, updateDoc, deleteDoc;
 
   function onName(ev){
     ev.preventDefault();
-    $("confirm").hidden = true; state.selected = null;
+    state.selected = null;
     if (!state.db) { setStatus("name-status", "Le site se connecte encore. Réessaie dans un instant.", true); return; }
     const m = matchName($("name-input").value);
     if (m.error) { setStatus("name-status", m.error, true); return; }
@@ -120,7 +114,7 @@ let doc, onSnapshot, runTransaction, updateDoc, deleteDoc;
       setStatus("name-status", `${NAME[slug]} a déjà tiré sur un autre appareil. Demande de l'aide à Alexia.`, true); return;
     }
     setStatus("name-status", "");
-    state.selected = slug; $("confirm-name").textContent = NAME[slug]; $("confirm").hidden = false; $("draw").focus();
+    state.selected = slug; draw();
   }
 
   let lastAnimated = null;
@@ -138,7 +132,7 @@ let doc, onSnapshot, runTransaction, updateDoc, deleteDoc;
 
   function showResult(slug){
     state.current = slug; state.selected = null;
-    $("confirm").hidden = true; $("pick").hidden = true; $("result").hidden = false;
+    $("pick").hidden = true; $("result").hidden = false;
     $("hint-input").value = state.parts[slug]?.hint || ""; updateCount(); setStatus("hint-status", "");
     setHintMode(!(state.parts[slug]?.hint || "").trim());
     renderResult(); window.scrollTo({top:0, behavior:"smooth"});
@@ -188,7 +182,7 @@ let doc, onSnapshot, runTransaction, updateDoc, deleteDoc;
 
   async function draw(){
     const slug = state.selected; if (!slug || state.busy) return;
-    state.busy = true; $("draw").disabled = true; setStatus("name-status", "Le Père Noël mélange les noms…");
+    state.busy = true; $("go").disabled = true; setStatus("name-status", "Le Père Noël mélange les noms…");
     try {
       await ensurePlan();
       const ref = doc(state.db, "participants", slug);
@@ -206,7 +200,7 @@ let doc, onSnapshot, runTransaction, updateDoc, deleteDoc;
         e.message === "taken" ? `${NAME[slug]} a déjà tiré sur un autre appareil. Demande de l'aide à Alexia.` :
         e.message === "busy" ? "Quelqu'un tire ce prénom en ce moment. Réessaie dans quelques secondes." :
         "Le tirage n'a pas pu être enregistré. Vérifie ta connexion et réessaie.", true);
-    } finally { state.busy = false; $("draw").disabled = false; }
+    } finally { state.busy = false; $("go").disabled = false; }
   }
 
   async function saveHint(ev){
@@ -245,9 +239,6 @@ let doc, onSnapshot, runTransaction, updateDoc, deleteDoc;
   // ---------- Wiring ----------
   $("name-form").addEventListener("submit", onName);
   addEventListener("hashchange", renderAdmin);
-  $("name-input").addEventListener("input", () => { $("confirm").hidden = true; state.selected = null; });
-  $("draw").addEventListener("click", draw);
-  $("cancel").addEventListener("click", () => { state.selected = null; $("confirm").hidden = true; $("name-input").value = ""; $("name-input").focus(); });
   $("hint-form").addEventListener("submit", saveHint);
   $("edit-hint").addEventListener("click", () => { setStatus("hint-status", ""); setHintMode(true); $("hint-input").focus(); });
   $("hint-input").addEventListener("input", updateCount);
