@@ -51,12 +51,12 @@ body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:20p
   .bulb{animation:twinkle 2.4s ease-in-out infinite;animation-delay:var(--d)}
   @keyframes twinkle{0%,100%{opacity:1;box-shadow:0 0 12px 3px var(--glow)}50%{opacity:.45;box-shadow:0 0 2px 0 var(--glow)}}
 }
-.hero-content{position:relative;padding-block:14px 30px;display:flex;flex-direction:column;gap:12px}
+.hero-content{position:relative;z-index:1;padding-block:14px 0;display:flex;flex-direction:column;gap:12px}
 .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--band-muted);font-weight:600}
 h1{font-family:var(--script);font-weight:700;font-size:clamp(42px,11vw,68px);line-height:1;letter-spacing:-.01em;margin:0;text-wrap:balance;
   color:var(--band-ink);text-shadow:0 2px 0 rgba(255,255,255,.6)}
 .lede{margin:0;max-width:50ch;color:var(--band-ink);font-weight:500}
-.scene{display:block;width:100%;max-width:520px;height:auto;margin:8px auto -6px;overflow:visible}
+.scene{display:block;width:100%;max-width:520px;height:auto;margin:8px auto -1px;overflow:visible}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;
   background:rgba(255,255,255,.14);color:var(--band-ink);border:1px solid rgba(255,255,255,.25);font-variant-numeric:tabular-nums}
@@ -202,7 +202,7 @@ footer{font-size:13px;color:var(--muted);text-align:center}
         <g fill="#FFE9B0"><circle cx="286" cy="66" r="2.6"/><circle cx="304" cy="68" r="2.6"/><circle cx="276" cy="104" r="2.6"/><circle cx="298" cy="108" r="2.6"/><circle cx="320" cy="104" r="2.6"/><circle cx="266" cy="132" r="2.6"/><circle cx="290" cy="137" r="2.6"/><circle cx="316" cy="136" r="2.6"/><circle cx="336" cy="130" r="2.6"/></g>
         <g fill="#A3283A"><circle cx="294" cy="82" r="3.4"/><circle cx="312" cy="120" r="3.4"/><circle cx="276" cy="118" r="3.4"/></g>
         <!-- snow on the ground and roofs -->
-        <path d="M4 176 C10 160 40 156 90 160 S190 154 240 158 S330 152 356 176 Z" fill="#FFFFFF"/>
+        <path d="M-20 180 C0 162 40 156 90 160 S190 154 240 158 S340 150 380 180 Z" fill="#FBF4EF"/>
         <path d="M22 70 Q70 60 118 70" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none"/>
         <path d="M128 58 L180 22 L232 58" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".9"/>
       </svg>
