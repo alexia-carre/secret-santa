@@ -1,13 +1,14 @@
-import { firebaseConfig, ADMIN_CODE_SHA256 } from "./config.js?v=7";
+import { firebaseConfig, ADMIN_CODE_SHA256 } from "./config.js?v=8";
 
 // Firebase is loaded on demand so the page (and its error message) still shows if it cannot be reached.
-let doc, onSnapshot, runTransaction, updateDoc, deleteDoc;
+let doc, getDoc, onSnapshot, runTransaction, updateDoc, deleteDoc;
 
 {
   const PEOPLE = [
     ["anne","Anne"],["christophe","Christophe"],["emile","Émile"],["alexia","Alexia"],
     ["louis-g","Louis G"],["edouard","Édouard"],["nicole","Nicole"],["jacques","Jacques"],
-    ["beatrice","Béatrice"],["vincent","Vincent"],["louis-l","Louis L"],["paul","Paul"]
+    ["beatrice","Béatrice"],["vincent","Vincent"],["louis-l","Louis L"],["paul","Paul"],
+    ["alexandre","Alexandre"]
   ];
   const NAME = Object.fromEntries(PEOPLE);
   const $ = id => document.getElementById(id);
@@ -169,15 +170,40 @@ let doc, onSnapshot, runTransaction, updateDoc, deleteDoc;
 
   // ---------- Actions ----------
   async function ensurePlan(){
-    if (state.plan) return state.plan;
     const ref = doc(state.db, "tirage", "plan");
-    return (state.plan = await runTransaction(state.db, async t => {
-      const snap = await t.get(ref);
-      if (snap.exists() && snap.data().code) return decode(snap.data().code);
-      const plan = makePlan();
-      t.set(ref, { code: encode(plan), createdAt: new Date().toISOString() });
-      return plan;
-    }));
+    const complete = p => p && PEOPLE.every(([slug]) => p[slug]);
+    if (complete(state.plan)) return state.plan;
+    try {
+      return (state.plan = await runTransaction(state.db, async t => {
+        const snap = await t.get(ref);
+        if (!(snap.exists() && snap.data().code)) {
+          const plan = makePlan();
+          t.set(ref, { code: encode(plan), createdAt: new Date().toISOString() });
+          return plan;
+        }
+        const plan = decode(snap.data().code);
+        if (complete(plan)) return plan;
+        // Someone was added after the draw started: slot each newcomer into the circle
+        // right after a person who has not drawn yet, so no one who already saw their result is affected.
+        const claimed = {};
+        for (const [slug] of PEOPLE) { const d = await t.get(doc(state.db, "participants", slug)); claimed[slug] = !!(d.exists() && d.data().claimedBy); }
+        for (const [m] of PEOPLE) {
+          if (plan[m]) continue;
+          const givers = Object.keys(plan).filter(g => !claimed[g]);
+          const pool = givers.length ? givers : Object.keys(plan);
+          const g = pool[crypto.getRandomValues(new Uint32Array(1))[0] % pool.length];
+          plan[m] = plan[g]; plan[g] = m;
+        }
+        t.set(ref, { code: encode(plan), createdAt: snap.data().createdAt || new Date().toISOString() });
+        return plan;
+      }));
+    } catch (e) {
+      // If the plan cannot be completed yet (e.g. security rules not updated), people already in it can still draw.
+      const snap = await getDoc(ref).catch(() => null);
+      const plan = snap && snap.exists() && snap.data().code ? decode(snap.data().code) : null;
+      if (plan && plan[state.selected]) return (state.plan = plan);
+      throw e;
+    }
   }
 
   async function draw(){
@@ -283,7 +309,7 @@ let doc, onSnapshot, runTransaction, updateDoc, deleteDoc;
         import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
         import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js")
       ]);
-      ({ doc, onSnapshot, runTransaction, updateDoc, deleteDoc } = fs);
+      ({ doc, getDoc, onSnapshot, runTransaction, updateDoc, deleteDoc } = fs);
       state.db = fs.getFirestore(initializeApp(firebaseConfig));
     } catch {
       offline.hidden = false; offline.textContent = "Impossible de charger le site. Vérifie ta connexion Internet et recharge la page.";
@@ -300,7 +326,7 @@ let doc, onSnapshot, runTransaction, updateDoc, deleteDoc;
       if (!snap.metadata.fromCache) { clearTimeout(timer); offline.hidden = true; }
       if (snap.exists()) state.parts[slug] = snap.data(); else delete state.parts[slug];
       renderAll();
-    }, () => { clearTimeout(timer); offline.hidden = false; offline.textContent = "Impossible de joindre la base de données. Recharge la page."; });
+    }, e => console.warn("participants/" + slug, e.code || e));
     onSnapshot(doc(state.db, "tirage", "plan"), snap => {
       state.plan = snap.exists() && snap.data().code ? decode(snap.data().code) : null;
       renderAll();
